@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Ishi's 2027 Case File 🩺</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:#f5f7fa;
+ background:linear-gradient(140deg,#07151e,#142c38,#101827);
+ overflow-x:hidden;
+}
+.container{max-width:650px;margin:auto;padding:22px 16px 60px}
+.card{
+ background:#172c38;
+ border:1px solid #42606a;
+ border-radius:22px;
+ padding:25px;
+ margin:18px 0;
+ box-shadow:0 12px 35px #0004;
+}
+.hero{text-align:center;padding:45px 22px}
+.icon{font-size:65px}
+h1{font-family:Georgia,serif;font-size:43px;color:#a2f3d5}
+h2{font-family:Georgia,serif;color:#a2f3d5}
+p{line-height:1.8;color:#d2dfe4;font-size:14px}
+.tag{color:#a2f3d5;letter-spacing:3px;font-size:11px;font-weight:bold}
+.year{font-size:65px;font-weight:900;color:#f4d58e;margin:15px}
+button{
+ border:none;border-radius:12px;padding:14px 20px;
+ background:#9debd0;color:#102a2b;font-weight:bold;
+ cursor:pointer;margin-top:12px;width:100%;
+}
+button:hover{background:#c1f7e3}
+.choice{background:#24424d;color:white;text-align:left}
+.result{
+ display:none;padding:16px;background:#0d202b;
+ border:1px solid #9debd0;border-radius:12px;margin-top:15px;
+}
+.result.show{display:block}
+.rx{
+ background:#0b202b;padding:18px;border-radius:15px;
+ border:1px dashed #9debd0;
+}
+.rx li{margin:12px 0;color:#d7e9e4}
+.label{color:#f4d58e;font-size:11px;letter-spacing:2px}
+.record{
+ display:flex;justify-content:space-between;gap:10px;
+ padding:12px 0;border-bottom:1px solid #ffffff18;
+ font-size:13px;
+}
+.record span{color:#a9c0c9}
+.record strong{text-align:right}
+footer{text-align:center;color:#8ba6b0;font-size:11px;padding:20px}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:rise 5s linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<section class="card hero">
+ <div class="icon">🩺</div>
+ <div class="tag">SPECIAL MEDICAL CASE FILE</div>
+ <h1>Happy New Year,<br>Dr. Ishi!</h1>
+ <div class="year">2027 ✨</div>
+ <p>
+ A new year, a new chapter, and a future doctor
+ who is about to make the world a better place.
+ </p>
+ <p>Scroll down, Doctor. Your first case awaits! ↓</p>
+</section>
+
+<section class="card">
+ <div class="label">PATIENT REPORT #001</div>
+ <h2>Medical Examination</h2>
+
+ <div class="record"><span>Patient name</span><strong>Ishi 💗</strong></div>
+ <div class="record"><span>Profession</span><strong>Future Doctor</strong></div>
+ <div class="record"><span>Admission</span><strong>01 January 2027</strong></div>
+ <div class="record"><span>Symptoms</span><strong>Too many dreams!</strong></div>
+
+ <h2>Diagnosis 🧬</h2>
+ <p>
+ After a detailed examination, we have discovered a rare condition:
+ </p>
+ <div class="rx">
+ <strong style="color:#f4d58e">EXTREME AMBITION SYNDROME</strong>
+ <p>
+ Symptoms include beautiful dreams, excessive dedication,
+ occasional overthinking, and an uncontrollable desire
+ to become an amazing doctor.
+ </p>
+ <strong style="color:#9debd0">Prognosis: Extremely promising! ❤️</strong>
+ </div>
+</section>
+
+<section class="card">
+ <div class="label">OFFICIAL PRESCRIPTION</div>
+ <h2>℞ Happiness 2027</h2>
+ <div class="rx">
+ <ul>
+  <li>Unlimited doses of happiness.</li>
+  <li>Daily vitamins of confidence.</li>
+  <li>Zero overthinking after exams. 😂</li>
+  <li>More success and fewer stressful nights.</li>
+  <li>Unlimited reasons to smile.</li>
+  <li>Never forget to take care of yourself.</li>
+ </ul>
+ <p style="color:#9debd0">Prescribed for 365 days. No side effects expected!</p>
+ </div>
+</section>
+
+<section class="card">
+ <div class="label">A PERSONAL MESSAGE</div>
+ <h2>Dear Ishi, 💌</h2>
+
+ <p>
+ I genuinely hope this year brings you everything your heart
+ has been wishing for.
+ </p>
+ <p>
+ May your hard work turn into achievements, your difficult
+ days turn into beautiful memories, and your dreams slowly
+ become reality.
+ </p>
+ <p>
+ I hope you ace your exams, become the doctor you dream
+ of being, travel to beautiful places, meet amazing people
+ and never lose that beautiful smile.
+ </p>
+ <p style="color:#9debd0;font-size:18px">
+ You deserve an extraordinary 2027. 💚
+ </p>
+</section>
+
+<section class="card">
+ <div class="label">INTERACTIVE MEDICAL ASSESSMENT</div>
+ <h2>Doctor, predict your 2027!</h2>
+ <p>Choose your official diagnosis for the coming year:</p>
+
+ <button class="choice" onclick="diagnose(1)">
+ A. Success and happiness overload ✨
+ </button>
+ <button class="choice" onclick="diagnose(2)">
+ B. Main character energy 💫
+ </button>
+ <button class="choice" onclick="diagnose(3)">
+ C. Becoming an extraordinary doctor 🩺
+ </button>
+
+ <div class="result" id="result">
+  <strong style="color:#f4d58e">DIAGNOSIS CONFIRMED!</strong>
+  <p id="answer"></p>
+ </div>
+</section>
+
+<section class="card">
+ <div class="label">FINAL MEDICAL REPORT</div>
+ <h2>One last question, Doctor... 😉</h2>
+ <p>
+ What's the one thing you really want to achieve in 2027?
+ </p>
+ <button onclick="showReply()">Reveal your final question 💌</button>
+
+ <div class="result" id="reply">
+  I am genuinely curious about your answer!
+  <p style="color:#9debd0">
+   Tell me one dream you absolutely want to fulfil this year. ❤️
+  </p>
+ </div>
+</section>
+
+<footer>
+END OF MEDICAL REPORT<br>
+START OF A BEAUTIFUL NEW CHAPTER ✨<br>
+Made with warm wishes, just for Ishi.
+</footer>
+
+</div>
+
+<script>
+function diagnose(n){
+ const answers=[
+  "Excellent prognosis! 2027 is bringing success, happiness and unforgettable memories. ✨",
+  "Confirmed! Main-character energy detected. Prepare for your best chapter yet. 💫",
+  "Critical levels of ambition detected! Please proceed to become the amazing doctor you dream of being. 🩺"
+ ];
+ document.getElementById("answer").textContent=answers[n-1];
+ document.getElementById("result").classList.add("show");
+ for(let i=0;i<15;i++) setTimeout(celebrate,i*70);
+}
+
+function showReply(){
+ document.getElementById("reply").classList.add("show");
+ for(let i=0;i<15;i++) setTimeout(celebrate,i*70);
+}
+
+function celebrate(){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.textContent=["💚","✨","💗","🌸","🩺"][Math.floor(Math.random()*5)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(16+Math.random()*20)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),5000);
+}
+</script>
+</body>
+</html>
